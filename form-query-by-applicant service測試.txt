@@ -1,0 +1,2 @@
+$body = @{ "formTypeId" = 2; "formNumber" = "JJRPM12-250822001"; "applicantName" = ""; "supplyerName" = ""; "goods" = ""; "startDate" = "2025-07-28"; "endDate" = "2025-08-28" } | ConvertTo-Json -Compress
+Invoke-RestMethod -Uri "http://localhost:3000/api/form-query-by-applicant" -Method Post -Body $body -ContentType "application/json"
