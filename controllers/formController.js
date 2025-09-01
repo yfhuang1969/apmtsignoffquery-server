@@ -1,5 +1,7 @@
 const formModel = require('../models/formModel');
 const formApplicantModel = require('../models/formApplicantModel');
+const formApplicantModel = require('../models/formOpenAIModel');
+const e = require('express');
 
 exports.queryForm = async (req, res, next) => {
   try {
@@ -30,6 +32,23 @@ exports.queryFormByApplicant = async (req, res, next) => {
       return res.status(400).json({ success: false, message: '請至少輸入單號、申請人、供應商、商品、申請日期其中一項' });
     }
     const result = await formApplicantModel.getFormMasterWithDetail(formTypeId, formNumber, applicantName, supplyerName, goods, startDate, endDate);
+    if (!result || result.length === 0) {
+      return res.json({ success: false, message: '查無資料' });
+    }
+    res.json({ success: true, message: '查詢成功', data: result });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.queryFormByOpenAI = async (req, res, next) => {
+  try {
+    const { userQuery } = req.body;
+    if (!userQuery) {
+      return res.status(400).json({ success: false, message: '請提供查詢內容' });
+    }
+    // 使用OpenAI API進行查詢
+    const result = await formModel.queryFormByOpenAI(userQuery);
     if (!result || result.length === 0) {
       return res.json({ success: false, message: '查無資料' });
     }

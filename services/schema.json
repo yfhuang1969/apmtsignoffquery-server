@@ -1,0 +1,3033 @@
+{
+  "tables": [
+    {
+      "table_id": "pmda_t",
+      "name": "請購單單頭頭檔",
+      "fields": [
+        {
+          "field_id": "pmdaent",
+          "description": "企業編號",
+          "type": "number(5)",
+          "is_key": true,
+          "is_required": true
+        },
+        {
+          "field_id": "pmdaownid",
+          "description": "資料所有者",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdaowndp",
+          "description": "資料所屬部門",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdacrtid",
+          "description": "資料建立者",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdacrtdp",
+          "description": "資料建立部門",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdacrtdt",
+          "description": "資料創建日",
+          "type": "timestamp(0)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdamodid",
+          "description": "資料修改者",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdamoddt",
+          "description": "最近修改日",
+          "type": "timestamp(0)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdacnfid",
+          "description": "資料確認者",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdacnfdt",
+          "description": "資料確認日",
+          "type": "timestamp(0)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdapstid",
+          "description": "資料過帳者",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdapstdt",
+          "description": "資料過帳日",
+          "type": "timestamp(0)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdastus",
+          "description": "狀態碼",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdasite",
+          "description": "營運據點",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdadocno",
+          "description": "請購單號",
+          "type": "varchar2(20)",
+          "is_key": true,
+          "is_required": true
+        },
+        {
+          "field_id": "pmdadocdt",
+          "description": "請購日期",
+          "type": "date",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda001",
+          "description": "版次",
+          "type": "number(5,0)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda002",
+          "description": "請購人員",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda003",
+          "description": "請購部門",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda004",
+          "description": "單價為必要輸入",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": true
+        },
+        {
+          "field_id": "pmda005",
+          "description": "幣別",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda006",
+          "description": "預算控管否",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": true
+        },
+        {
+          "field_id": "pmda007",
+          "description": "費用部門",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda008",
+          "description": "請購總未稅金額",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda009",
+          "description": "請購總含稅金額",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda010",
+          "description": "稅別",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda011",
+          "description": "稅率",
+          "type": "number(5,2)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda012",
+          "description": "單價含稅否",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": true
+        },
+        {
+          "field_id": "pmda020",
+          "description": "納入MPS/MRP 計算",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": true
+        },
+        {
+          "field_id": "pmda021",
+          "description": "運送方式",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda022",
+          "description": "備註",
+          "type": "varchar2(255)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda200",
+          "description": "來源類型",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda201",
+          "description": "採購方式",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda202",
+          "description": "所屬品類",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda203",
+          "description": "需求組織",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda204",
+          "description": "採購中心",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda205",
+          "description": "配送中心",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda206",
+          "description": "配送倉",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda207",
+          "description": "到貨日期",
+          "type": "date",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda208",
+          "description": "包裝總數量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda900",
+          "description": "保留欄位str",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmda999",
+          "description": "保留欄位end",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "table_id": "pmdb_t",
+      "name": "請購單明細檔",
+      "fields": [
+        {
+          "field_id": "pmdbent",
+          "description": "企業編號",
+          "type": "number(5)",
+          "is_key": true,
+          "is_required": true
+        },
+        {
+          "field_id": "pmdbsite",
+          "description": "營運據點",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdbdocno",
+          "description": "請購單號",
+          "type": "varchar2(20)",
+          "is_key": true,
+          "is_required": true
+        },
+        {
+          "field_id": "pmdbseq",
+          "description": "項次",
+          "type": "number(10,0)",
+          "is_key": true,
+          "is_required": true
+        },
+        {
+          "field_id": "pmdb001",
+          "description": "來源單號",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb002",
+          "description": "來源項次",
+          "type": "number(10,0)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb003",
+          "description": "來源項序",
+          "type": "number(10,0)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb004",
+          "description": "料件編號",
+          "type": "varchar2(40)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb005",
+          "description": "產品特徵",
+          "type": "varchar2(256)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb006",
+          "description": "需求數量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb007",
+          "description": "單位",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb008",
+          "description": "參考數量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb009",
+          "description": "參考單位",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb010",
+          "description": "計價數量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb011",
+          "description": "計價單位",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb012",
+          "description": "包裝容器",
+          "type": "varchar2(40)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb014",
+          "description": "供應商選擇",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb015",
+          "description": "供應商編號",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb016",
+          "description": "付款條件",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb017",
+          "description": "交易條件",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb018",
+          "description": "稅率",
+          "type": "number(5,2)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb019",
+          "description": "參考單價",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb020",
+          "description": "參考未稅金額",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb021",
+          "description": "參考含稅金額",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb030",
+          "description": "需求日期",
+          "type": "date",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb031",
+          "description": "理由碼",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb032",
+          "description": "行狀態",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb033",
+          "description": "緊急度",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb034",
+          "description": "專案編號",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb035",
+          "description": "WBS",
+          "type": "varchar2(30)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb036",
+          "description": "活動編號",
+          "type": "varchar2(30)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb037",
+          "description": "收貨據點",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb038",
+          "description": "收貨庫位",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb039",
+          "description": "收貨儲位",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb040",
+          "description": "no use",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb041",
+          "description": "允許部份交貨",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb042",
+          "description": "允許提前交貨",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb043",
+          "description": "保稅",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb044",
+          "description": "納入MRP",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb045",
+          "description": "交期凍結否",
+          "type": "varchar2(1)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb046",
+          "description": "費用部門",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb048",
+          "description": "收貨時段",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb049",
+          "description": "已轉採購量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb050",
+          "description": "備註",
+          "type": "varchar2(255)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb051",
+          "description": "結案/留置理由碼",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb200",
+          "description": "商品條碼",
+          "type": "varchar2(40)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb201",
+          "description": "包裝單位",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb202",
+          "description": "件裝數",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb203",
+          "description": "配送中心",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb204",
+          "description": "配送倉庫",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb205",
+          "description": "採購中心",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb206",
+          "description": "採購員",
+          "type": "varchar2(20)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb207",
+          "description": "採購方式",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb208",
+          "description": "經營方式",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb209",
+          "description": "結算方式",
+          "type": "varchar2(10)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb210",
+          "description": "促銷開始日",
+          "type": "date",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb211",
+          "description": "促銷結束日",
+          "type": "date",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb212",
+          "description": "要貨件數",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb250",
+          "description": "合理庫存",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb251",
+          "description": "最高庫存",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb252",
+          "description": "現有庫存",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb253",
+          "description": "入庫在途量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb254",
+          "description": "前一週銷量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb255",
+          "description": "前二週銷量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb256",
+          "description": "前三週銷量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb257",
+          "description": "前四周銷量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb258",
+          "description": "要貨在途量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb259",
+          "description": "周平均銷量",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb900",
+          "description": "保留欄位str",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        },
+        {
+          "field_id": "pmdb999",
+          "description": "保留欄位end",
+          "type": "number(20,6)",
+          "is_key": false,
+          "is_required": false
+        }
+      ]
+    },
+    {
+        "code": "pmdc_t",
+        "name": "请购变更单单头头档",
+        "fields": [
+        {
+            "code": "pmdcent",
+            "description": "企业编号",
+            "type": "number(5)",
+            "is_key": true,
+            "is_required": true
+        },
+        {
+            "code": "pmdcsite",
+            "description": "营运据点",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcdocno",
+            "description": "请购单号",
+            "type": "varchar2(20)",
+            "is_key": true,
+            "is_required": true
+        },
+        {
+            "code": "pmdcdocdt",
+            "description": "请购日期",
+            "type": "date",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcacti",
+            "description": "请购单结案否",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdc001",
+            "description": "版次",
+            "type": "number(10,0)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc002",
+            "description": "请购人员",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc003",
+            "description": "请购部门",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc004",
+            "description": "单价为必要输入",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdc005",
+            "description": "币别",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc006",
+            "description": "预算控管否",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdc007",
+            "description": "费用部门",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc008",
+            "description": "请购总未税金额",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc009",
+            "description": "请购总含税金额",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc010",
+            "description": "税别",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc011",
+            "description": "税率",
+            "type": "number(5,2)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc012",
+            "description": "单价含税否",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdc020",
+            "description": "纳入MPS/MRP 计算",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdc021",
+            "description": "运送方式",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc022",
+            "description": "备注",
+            "type": "varchar2(255)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc200",
+            "description": "来源类型",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc201",
+            "description": "采购方式",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc202",
+            "description": "所属品类",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc203",
+            "description": "需求组织",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc204",
+            "description": "采购中心",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc205",
+            "description": "配送中心",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc206",
+            "description": "配送仓",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc207",
+            "description": "到货日期",
+            "type": "date",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc208",
+            "description": "包装总数量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc900",
+            "description": "变更序",
+            "type": "number(10,0)",
+            "is_key": true,
+            "is_required": true
+        },
+        {
+            "code": "pmdc901",
+            "description": "变更类型",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc902",
+            "description": "变更日期",
+            "type": "date",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc905",
+            "description": "变更理由",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdc906",
+            "description": "变更备注",
+            "type": "varchar2(255)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcownid",
+            "description": "资料所有者",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcowndp",
+            "description": "资料所属部门",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdccrtid",
+            "description": "资料建立者",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdccrtdp",
+            "description": "资料建立部门",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdccrtdt",
+            "description": "资料创建日",
+            "type": "timestamp(0)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcmodid",
+            "description": "资料修改者",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcmoddt",
+            "description": "最近修改日",
+            "type": "timestamp(0)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdccnfid",
+            "description": "资料确认者",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdccnfdt",
+            "description": "资料确认日",
+            "type": "timestamp(0)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcpstid",
+            "description": "资料过帐者",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcpstdt",
+            "description": "资料过帐日",
+            "type": "timestamp(0)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdcstus",
+            "description": "状态码",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        }
+        ]
+    },
+    {
+        "code": "pmdd_t",
+        "name": "请购变更单明细档",
+        "fields": [
+        {
+            "code": "pmddent",
+            "description": "企业编号",
+            "type": "number(5)",
+            "is_key": true,
+            "is_required": true
+        },
+        {
+            "code": "pmddsite",
+            "description": "营运据点",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdddocno",
+            "description": "请购单号",
+            "type": "varchar2(20)",
+            "is_key": true,
+            "is_required": true
+        },
+        {
+            "code": "pmddseq",
+            "description": "请购项次",
+            "type": "number(10,0)",
+            "is_key": true,
+            "is_required": true
+        },
+        {
+            "code": "pmdd001",
+            "description": "来源单号",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd002",
+            "description": "来源项次",
+            "type": "number(10,0)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd003",
+            "description": "來源項序",
+            "type": "number(10,0)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd004",
+            "description": "料件編號",
+            "type": "varchar2(40)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd005",
+            "description": "產品特徵",
+            "type": "varchar2(256)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd006",
+            "description": "需求數量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd007",
+            "description": "單位",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd008",
+            "description": "參考數量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd009",
+            "description": "參考單位",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd010",
+            "description": "計價數量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd011",
+            "description": "計價單位",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd012",
+            "description": "包裝容器",
+            "type": "varchar2(40)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd014",
+            "description": "供应商选择方式",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd015",
+            "description": "供应商编号",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd016",
+            "description": "付款条件",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd017",
+            "description": "交易条件",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd018",
+            "description": "税率",
+            "type": "number(5,2)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd019",
+            "description": "参考单价",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd020",
+            "description": "参考未稅金額",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd021",
+            "description": "参考含税金额",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd030",
+            "description": "需求日期",
+            "type": "date",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd031",
+            "description": "理由码",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd032",
+            "description": "單身結案否",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdd033",
+            "description": "緊急度",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd034",
+            "description": "專案編號",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd035",
+            "description": "WBS",
+            "type": "varchar2(30)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd036",
+            "description": "活動編號",
+            "type": "varchar2(30)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd037",
+            "description": "收貨據點",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd038",
+            "description": "收貨庫位",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd039",
+            "description": "收貨儲位",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd040",
+            "description": "no use",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd041",
+            "description": "允許部份交貨",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdd042",
+            "description": "允許提前交貨",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdd043",
+            "description": "保稅",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdd044",
+            "description": "納入MRP",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdd045",
+            "description": "交期冻结否",
+            "type": "varchar2(1)",
+            "is_key": false,
+            "is_required": true
+        },
+        {
+            "code": "pmdd046",
+            "description": "費用部門",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd048",
+            "description": "收貨時段",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd049",
+            "description": "已轉採購量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd200",
+            "description": "商品條碼",
+            "type": "varchar2(40)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd201",
+            "description": "包裝單位",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd202",
+            "description": "整包装数",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd203",
+            "description": "配送中心",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd204",
+            "description": "配送仓库",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd205",
+            "description": "採購中心",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd206",
+            "description": "採購員",
+            "type": "varchar2(20)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd207",
+            "description": "採購方式",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd208",
+            "description": "經營方式",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd209",
+            "description": "結算方式",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd210",
+            "description": "促銷開始日",
+            "type": "date",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd211",
+            "description": "促銷結束日",
+            "type": "date",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd212",
+            "description": "要貨件數",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd250",
+            "description": "合理库存",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd251",
+            "description": "最高库存",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd252",
+            "description": "现有库存",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd253",
+            "description": "入库在途量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd254",
+            "description": "前一周销量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd255",
+            "description": "前二周销量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd256",
+            "description": "前三周销量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd257",
+            "description": "前四周销量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd258",
+            "description": "要貨在途量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd259",
+            "description": "周平均销量",
+            "type": "number(20,6)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd900",
+            "description": "變更序",
+            "type": "number(10,0)",
+            "is_key": true,
+            "is_required": true
+        },
+        {
+            "code": "pmdd901",
+            "description": "變更類型",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd902",
+            "description": "變更理由",
+            "type": "varchar2(10)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd903",
+            "description": "變更備註",
+            "type": "varchar2(255)",
+            "is_key": false,
+            "is_required": false
+        },
+        {
+            "code": "pmdd050",
+            "description": "備註",
+            "type": "varchar2(255)",
+            "is_key": false,
+            "is_required": false
+        }
+        ]
+    },
+    {
+    "table_id": "pmdl_t",
+    "table_name": "採購單頭檔",
+    "fields": [
+        {
+        "field_id": "pmdlent",
+        "field_name": "企業編號"
+        },
+        {
+        "field_id": "pmdlsite",
+        "field_name": "營運據點"
+        },
+        {
+        "field_id": "pmdlunit",
+        "field_name": "應用組織"
+        },
+        {
+        "field_id": "pmdldocno",
+        "field_name": "採購單號"
+        },
+        {
+        "field_id": "pmdldocdt",
+        "field_name": "採購日期"
+        },
+        {
+        "field_id": "pmdl001",
+        "field_name": "版次"
+        },
+        {
+        "field_id": "pmdl002",
+        "field_name": "採購人員"
+        },
+        {
+        "field_id": "pmdl003",
+        "field_name": "採購部門"
+        },
+        {
+        "field_id": "pmdl004",
+        "field_name": "供應商編號"
+        },
+        {
+        "field_id": "pmdl005",
+        "field_name": "採購性質"
+        },
+        {
+        "field_id": "pmdl006",
+        "field_name": "多角性質"
+        },
+        {
+        "field_id": "pmdl007",
+        "field_name": "資料來源類型"
+        },
+        {
+        "field_id": "pmdl008",
+        "field_name": "來源單號"
+        },
+        {
+        "field_id": "pmdl009",
+        "field_name": "付款條件"
+        },
+        {
+        "field_id": "pmdl010",
+        "field_name": "交易條件"
+        },
+        {
+        "field_id": "pmdl011",
+        "field_name": "稅別"
+        },
+        {
+        "field_id": "pmdl012",
+        "field_name": "稅率"
+        },
+        {
+        "field_id": "pmdl013",
+        "field_name": "單價含稅否"
+        },
+        {
+        "field_id": "pmdl015",
+        "field_name": "幣別"
+        },
+        {
+        "field_id": "pmdl016",
+        "field_name": "匯率"
+        },
+        {
+        "field_id": "pmdl017",
+        "field_name": "取價方式"
+        },
+        {
+        "field_id": "pmdl018",
+        "field_name": "付款優惠條件"
+        },
+        {
+        "field_id": "pmdl019",
+        "field_name": "納入MPS/MRP 計算"
+        },
+        {
+        "field_id": "pmdl020",
+        "field_name": "運送方式"
+        },
+        {
+        "field_id": "pmdl021",
+        "field_name": "付款供應商"
+        },
+        {
+        "field_id": "pmdl022",
+        "field_name": "送貨供應商"
+        },
+        {
+        "field_id": "pmdl023",
+        "field_name": "採購分類一"
+        },
+        {
+        "field_id": "pmdl024",
+        "field_name": "採購分類二"
+        },
+        {
+        "field_id": "pmdl025",
+        "field_name": "送貨地址"
+        },
+        {
+        "field_id": "pmdl026",
+        "field_name": "帳款地址"
+        },
+        {
+        "field_id": "pmdl027",
+        "field_name": "供應商連絡人"
+        },
+        {
+        "field_id": "pmdl028",
+        "field_name": "一次性交易對象識別碼"
+        },
+        {
+        "field_id": "pmdl029",
+        "field_name": "收貨部門"
+        },
+        {
+        "field_id": "pmdl030",
+        "field_name": "多角貿易已拋轉"
+        },
+        {
+        "field_id": "pmdl031",
+        "field_name": "多角序號"
+        },
+        {
+        "field_id": "pmdl032",
+        "field_name": "最終客戶"
+        },
+        {
+        "field_id": "pmdl033",
+        "field_name": "發票類型"
+        },
+        {
+        "field_id": "pmdl040",
+        "field_name": "採購總未稅金額"
+        },
+        {
+        "field_id": "pmdl041",
+        "field_name": "採購總含稅金額"
+        },
+        {
+        "field_id": "pmdl042",
+        "field_name": "採購總稅額"
+        },
+        {
+        "field_id": "pmdl043",
+        "field_name": "留置原因"
+        },
+        {
+        "field_id": "pmdl044",
+        "field_name": "備註"
+        },
+        {
+        "field_id": "pmdl046",
+        "field_name": "預付款發票開立方式"
+        },
+        {
+        "field_id": "pmdl047",
+        "field_name": "物流結案"
+        },
+        {
+        "field_id": "pmdl048",
+        "field_name": "帳流結案"
+        },
+        {
+        "field_id": "pmdl049",
+        "field_name": "金流結案"
+        },
+        {
+        "field_id": "pmdl050",
+        "field_name": "多角最終站否"
+        },
+        {
+        "field_id": "pmdl051",
+        "field_name": "多角流程代碼"
+        },
+        {
+        "field_id": "pmdl052",
+        "field_name": "最終供應商"
+        },
+        {
+        "field_id": "pmdl053",
+        "field_name": "兩角目的據點"
+        },
+        {
+        "field_id": "pmdl054",
+        "field_name": "內外購"
+        },
+        {
+        "field_id": "pmdl055",
+        "field_name": "匯率計算基準"
+        },
+        {
+        "field_id": "pmdl200",
+        "field_name": "採購中心"
+        },
+        {
+        "field_id": "pmdl201",
+        "field_name": "聯絡電話"
+        },
+        {
+        "field_id": "pmdl202",
+        "field_name": "傳真號碼"
+        },
+        {
+        "field_id": "pmdl203",
+        "field_name": "採購方式"
+        },
+        {
+        "field_id": "pmdl204",
+        "field_name": "配送中心"
+        },
+        {
+        "field_id": "pmdl900",
+        "field_name": "保留欄位str"
+        },
+        {
+        "field_id": "pmdl999",
+        "field_name": "保留欄位end"
+        },
+        {
+        "field_id": "pmdlownid",
+        "field_name": "資料所有者"
+        },
+        {
+        "field_id": "pmdlowndp",
+        "field_name": "資料所屬部門"
+        },
+        {
+        "field_id": "pmdlcrtid",
+        "field_name": "資料建立者"
+        },
+        {
+        "field_id": "pmdlcrtdp",
+        "field_name": "資料建立部門"
+        },
+        {
+        "field_id": "pmdlcrtdt",
+        "field_name": "資料創建日"
+        },
+        {
+        "field_id": "pmdlmodid",
+        "field_name": "資料修改者"
+        },
+        {
+        "field_id": "pmdlmoddt",
+        "field_name": "最近修改日"
+        },
+        {
+        "field_id": "pmdlcnfid",
+        "field_name": "資料確認者"
+        },
+        {
+        "field_id": "pmdlcnfdt",
+        "field_name": "資料確認日"
+        },
+        {
+        "field_id": "pmdlpstid",
+        "field_name": "資料過帳者"
+        },
+        {
+        "field_id": "pmdlpstdt",
+        "field_name": "資料過帳日"
+        },
+        {
+        "field_id": "pmdlstus",
+        "field_name": "狀態碼"
+        }
+        ]
+    },
+    {
+    "table_id": "pmdn_t",
+    "table_name": "採購單身明細檔",
+    "fields": [
+        {
+        "field_id": "pmdnent",
+        "field_name": "企業編號"
+        },
+        {
+        "field_id": "pmdnsite",
+        "field_name": "營運據點"
+        },
+        {
+        "field_id": "pmdnunit",
+        "field_name": "應用組織"
+        },
+        {
+        "field_id": "pmdndocno",
+        "field_name": "採購單號"
+        },
+        {
+        "field_id": "pmdnseq",
+        "field_name": "項次"
+        },
+        {
+        "field_id": "pmdn001",
+        "field_name": "料件編號"
+        },
+        {
+        "field_id": "pmdn002",
+        "field_name": "產品特徵"
+        },
+        {
+        "field_id": "pmdn003",
+        "field_name": "包裝容器"
+        },
+        {
+        "field_id": "pmdn004",
+        "field_name": "作業編號"
+        },
+        {
+        "field_id": "pmdn005",
+        "field_name": "作業序"
+        },
+        {
+        "field_id": "pmdn006",
+        "field_name": "採購單位"
+        },
+        {
+        "field_id": "pmdn007",
+        "field_name": "採購數量"
+        },
+        {
+        "field_id": "pmdn008",
+        "field_name": "參考單位"
+        },
+        {
+        "field_id": "pmdn009",
+        "field_name": "參考數量"
+        },
+        {
+        "field_id": "pmdn010",
+        "field_name": "計價單位"
+        },
+        {
+        "field_id": "pmdn011",
+        "field_name": "計價數量"
+        },
+        {
+        "field_id": "pmdn012",
+        "field_name": "出貨日期"
+        },
+        {
+        "field_id": "pmdn013",
+        "field_name": "到廠日期"
+        },
+        {
+        "field_id": "pmdn014",
+        "field_name": "到庫日期"
+        },
+        {
+        "field_id": "pmdn015",
+        "field_name": "單價"
+        },
+        {
+        "field_id": "pmdn016",
+        "field_name": "稅別"
+        },
+        {
+        "field_id": "pmdn017",
+        "field_name": "稅率"
+        },
+        {
+        "field_id": "pmdn019",
+        "field_name": "子件特性"
+        },
+        {
+        "field_id": "pmdn020",
+        "field_name": "緊急度"
+        },
+        {
+        "field_id": "pmdn021",
+        "field_name": "保稅"
+        },
+        {
+        "field_id": "pmdn022",
+        "field_name": "部分交貨"
+        },
+        {
+        "field_id": "pmdnorga",
+        "field_name": "付款據點"
+        },
+        {
+        "field_id": "pmdn023",
+        "field_name": "送貨供應商"
+        },
+        {
+        "field_id": "pmdn024",
+        "field_name": "多交期"
+        },
+        {
+        "field_id": "pmdn025",
+        "field_name": "收貨地址代碼"
+        },
+        {
+        "field_id": "pmdn026",
+        "field_name": "帳款地址代碼"
+        },
+        {
+        "field_id": "pmdn027",
+        "field_name": "供應商料號"
+        },
+        {
+        "field_id": "pmdn028",
+        "field_name": "收貨庫位"
+        },
+        {
+        "field_id": "pmdn029",
+        "field_name": "收貨儲位"
+        },
+        {
+        "field_id": "pmdn030",
+        "field_name": "收貨批號"
+        },
+        {
+        "field_id": "pmdn031",
+        "field_name": "運輸方式"
+        },
+        {
+        "field_id": "pmdn032",
+        "field_name": "取貨模式"
+        },
+        {
+        "field_id": "pmdn033",
+        "field_name": "備品率"
+        },
+        {
+        "field_id": "pmdn034",
+        "field_name": "no use"
+        },
+        {
+        "field_id": "pmdn035",
+        "field_name": "價格核決"
+        },
+        {
+        "field_id": "pmdn036",
+        "field_name": "專案編號"
+        },
+        {
+        "field_id": "pmdn037",
+        "field_name": "WBS 編號"
+        },
+        {
+        "field_id": "pmdn038",
+        "field_name": "活動編號"
+        },
+        {
+        "field_id": "pmdn039",
+        "field_name": "費用原因"
+        },
+        {
+        "field_id": "pmdn040",
+        "field_name": "取價來源"
+        },
+        {
+        "field_id": "pmdn041",
+        "field_name": "價格參考單號"
+        },
+        {
+        "field_id": "pmdn042",
+        "field_name": "價格參考項次"
+        },
+        {
+        "field_id": "pmdn043",
+        "field_name": "取出價格"
+        },
+        {
+        "field_id": "pmdn044",
+        "field_name": "價差比"
+        },
+        {
+        "field_id": "pmdn045",
+        "field_name": "行狀態"
+        },
+        {
+        "field_id": "pmdn046",
+        "field_name": "未稅金額"
+        },
+        {
+        "field_id": "pmdn047",
+        "field_name": "含稅金額"
+        },
+        {
+        "field_id": "pmdn048",
+        "field_name": "稅額"
+        },
+        {
+        "field_id": "pmdn049",
+        "field_name": "理由碼"
+        },
+        {
+        "field_id": "pmdn050",
+        "field_name": "備註"
+        },
+        {
+        "field_id": "pmdn051",
+        "field_name": "留置/結案理由碼"
+        },
+        {
+        "field_id": "pmdn052",
+        "field_name": "檢驗否"
+        },
+        {
+        "field_id": "pmdn053",
+        "field_name": "庫存管理特徵"
+        },
+        {
+        "field_id": "pmdn200",
+        "field_name": "商品條碼"
+        },
+        {
+        "field_id": "pmdn201",
+        "field_name": "包裝單位"
+        },
+        {
+        "field_id": "pmdn202",
+        "field_name": "包裝數量"
+        },
+        {
+        "field_id": "pmdn203",
+        "field_name": "收貨部門"
+        },
+        {
+        "field_id": "pmdn204",
+        "field_name": "No Use"
+        },
+        {
+        "field_id": "pmdn205",
+        "field_name": "要貨組織"
+        },
+        {
+        "field_id": "pmdn206",
+        "field_name": "庫存量"
+        },
+        {
+        "field_id": "pmdn207",
+        "field_name": "採購在途量"
+        },
+        {
+        "field_id": "pmdn208",
+        "field_name": "前日銷售量"
+        },
+        {
+        "field_id": "pmdn209",
+        "field_name": "上月銷量"
+        },
+        {
+        "field_id": "pmdn210",
+        "field_name": "第一週銷量"
+        },
+        {
+        "field_id": "pmdn211",
+        "field_name": "第二週銷量"
+        },
+        {
+        "field_id": "pmdn212",
+        "field_name": "第三週銷量"
+        },
+        {
+        "field_id": "pmdn213",
+        "field_name": "第四週銷量"
+        },
+        {
+        "field_id": "pmdn214",
+        "field_name": "採購渠道"
+        },
+        {
+        "field_id": "pmdn215",
+        "field_name": "渠道性質"
+        },
+        {
+        "field_id": "pmdn216",
+        "field_name": "經營方式"
+        },
+        {
+        "field_id": "pmdn217",
+        "field_name": "結算方式"
+        },
+        {
+        "field_id": "pmdn218",
+        "field_name": "合約編號"
+        },
+        {
+        "field_id": "pmdn219",
+        "field_name": "協議編號"
+        },
+        {
+        "field_id": "pmdn220",
+        "field_name": "採購人員"
+        },
+        {
+        "field_id": "pmdn221",
+        "field_name": "採購部門"
+        },
+        {
+        "field_id": "pmdn222",
+        "field_name": "採購中心"
+        },
+        {
+        "field_id": "pmdn223",
+        "field_name": "配送中心"
+        },
+        {
+        "field_id": "pmdn224",
+        "field_name": "採購失效日"
+        },
+        {
+        "field_id": "pmdn900",
+        "field_name": "保留欄位str"
+        },
+        {
+        "field_id": "pmdn999",
+        "field_name": "保留欄位end"
+        }
+    ]
+    }, 
+    {
+    "table_id": "pmds_t",
+    "table_name": "收貨/入庫單頭檔",
+    "fields": [
+        {
+        "field_id": "pmdsent",
+        "field_name": "企業編號"
+        },
+        {
+        "field_id": "pmdssite",
+        "field_name": "營運據點"
+        },
+        {
+        "field_id": "pmdsdocno",
+        "field_name": "單據單號"
+        },
+        {
+        "field_id": "pmdsdocdt",
+        "field_name": "單據日期"
+        },
+        {
+        "field_id": "pmds000",
+        "field_name": "單據性質"
+        },
+        {
+        "field_id": "pmds001",
+        "field_name": "扣帳日期"
+        },
+        {
+        "field_id": "pmds002",
+        "field_name": "申請人員"
+        },
+        {
+        "field_id": "pmds003",
+        "field_name": "申請部門"
+        },
+        {
+        "field_id": "pmds006",
+        "field_name": "來源單號"
+        },
+        {
+        "field_id": "pmds007",
+        "field_name": "採購供應商"
+        },
+        {
+        "field_id": "pmds008",
+        "field_name": "帳款供應商"
+        },
+        {
+        "field_id": "pmds009",
+        "field_name": "送貨供應商"
+        },
+        {
+        "field_id": "pmds010",
+        "field_name": "供應商送貨單號"
+        },
+        {
+        "field_id": "pmds011",
+        "field_name": "採購性質"
+        },
+        {
+        "field_id": "pmds012",
+        "field_name": "採購通路"
+        },
+        {
+        "field_id": "pmds013",
+        "field_name": "採購分類"
+        },
+        {
+        "field_id": "pmds014",
+        "field_name": "多角性質"
+        },
+        {
+        "field_id": "pmds021",
+        "field_name": "LC 進口"
+        },
+        {
+        "field_id": "pmds022",
+        "field_name": "進口日期"
+        },
+        {
+        "field_id": "pmds023",
+        "field_name": "進口報單"
+        },
+        {
+        "field_id": "pmds024",
+        "field_name": "進口號碼"
+        },
+        {
+        "field_id": "pmds028",
+        "field_name": "一次性交易對象識別碼"
+        },
+        {
+        "field_id": "pmds031",
+        "field_name": "付款條件"
+        },
+        {
+        "field_id": "pmds032",
+        "field_name": "交易條件"
+        },
+        {
+        "field_id": "pmds033",
+        "field_name": "稅別"
+        },
+        {
+        "field_id": "pmds034",
+        "field_name": "稅率"
+        },
+        {
+        "field_id": "pmds035",
+        "field_name": "單價含稅否"
+        },
+        {
+        "field_id": "pmds036",
+        "field_name": "交易類型"
+        },
+        {
+        "field_id": "pmds037",
+        "field_name": "幣別"
+        },
+        {
+        "field_id": "pmds038",
+        "field_name": "匯率"
+        },
+        {
+        "field_id": "pmds039",
+        "field_name": "取價方式"
+        },
+        {
+        "field_id": "pmds040",
+        "field_name": "付款優惠條件"
+        },
+        {
+        "field_id": "pmds041",
+        "field_name": "多角序號"
+        },
+        {
+        "field_id": "pmds042",
+        "field_name": "POS 單號"
+        },
+        {
+        "field_id": "pmds043",
+        "field_name": "採購總未稅金額"
+        },
+        {
+        "field_id": "pmds044",
+        "field_name": "採購總含稅金額"
+        },
+        {
+        "field_id": "pmds045",
+        "field_name": "備註"
+        },
+        {
+        "field_id": "pmds046",
+        "field_name": "採購總稅額"
+        },
+        {
+        "field_id": "pmds047",
+        "field_name": "多角貿易中斷點"
+        },
+        {
+        "field_id": "pmds048",
+        "field_name": "內外購"
+        },
+        {
+        "field_id": "pmds049",
+        "field_name": "匯率計算基準"
+        },
+        {
+        "field_id": "pmds050",
+        "field_name": "多角貿易已拋轉"
+        },
+        {
+        "field_id": "pmds051",
+        "field_name": "出貨單號"
+        },
+        {
+        "field_id": "pmds052",
+        "field_name": "供應商出貨日"
+        },
+        {
+        "field_id": "pmds053",
+        "field_name": "多角流程代碼"
+        },
+        {
+        "field_id": "pmds081",
+        "field_name": "取回日期"
+        },
+        {
+        "field_id": "pmds100",
+        "field_name": "倉退方式"
+        },
+        {
+        "field_id": "pmds101",
+        "field_name": "折讓日期"
+        },
+        {
+        "field_id": "pmds102",
+        "field_name": "折讓原始發票"
+        },
+        {
+        "field_id": "pmdsownid",
+        "field_name": "資料所有者"
+        },
+        {
+        "field_id": "pmdsowndp",
+        "field_name": "資料所有部門"
+        },
+        {
+        "field_id": "pmdscrtid",
+        "field_name": "資料建立者"
+        },
+        {
+        "field_id": "pmdscrtdp",
+        "field_name": "資料建立部門"
+        },
+        {
+        "field_id": "pmdscrtdt",
+        "field_name": "資料創建日"
+        },
+        {
+        "field_id": "pmdsmodid",
+        "field_name": "資料修改者"
+        },
+        {
+        "field_id": "pmdsmoddt",
+        "field_name": "最近修改日"
+        },
+        {
+        "field_id": "pmdscnfid",
+        "field_name": "資料確認者"
+        },
+        {
+        "field_id": "pmdscnfdt",
+        "field_name": "資料確認日"
+        },
+        {
+        "field_id": "pmdspstid",
+        "field_name": "資料過帳者"
+        },
+        {
+        "field_id": "pmdspstdt",
+        "field_name": "資料過帳日"
+        },
+        {
+        "field_id": "pmdsstus",
+        "field_name": "狀態碼"
+        },
+        {
+        "field_id": "pmds200",
+        "field_name": "收貨預約單"
+        },
+        {
+        "field_id": "pmds054",
+        "field_name": "資料來"
+        },
+        {
+        "field_id": "pmds055",
+        "field_name": "來源單"
+        },
+        {
+        "field_id": "pmds201",
+        "field_name": "退貨申請單"
+        }
+        ]
+    },
+    {
+    "table_id": "pmdt_t",
+    "table_name": "收貨/入庫單身明細檔",
+    "fields": [
+        {
+        "field_id": "pmdtent",
+        "field_name": "企業編號"
+        },
+        {
+        "field_id": "pmdtsite",
+        "field_name": "營運據點"
+        },
+        {
+        "field_id": "pmdtdocno",
+        "field_name": "單據編號"
+        },
+        {
+        "field_id": "pmdtseq",
+        "field_name": "項次"
+        },
+        {
+        "field_id": "pmdt001",
+        "field_name": "採購單號"
+        },
+        {
+        "field_id": "pmdt002",
+        "field_name": "採購項次"
+        },
+        {
+        "field_id": "pmdt003",
+        "field_name": "採購項序"
+        },
+        {
+        "field_id": "pmdt004",
+        "field_name": "採購分批序"
+        },
+        {
+        "field_id": "pmdt005",
+        "field_name": "子件特性"
+        },
+        {
+        "field_id": "pmdt006",
+        "field_name": "料件編號"
+        },
+        {
+        "field_id": "pmdt007",
+        "field_name": "產品特徵"
+        },
+        {
+        "field_id": "pmdt008",
+        "field_name": "包裝容器"
+        },
+        {
+        "field_id": "pmdt009",
+        "field_name": "作業編號"
+        },
+        {
+        "field_id": "pmdt010",
+        "field_name": "作業序"
+        },
+        {
+        "field_id": "pmdt011",
+        "field_name": "沖銷順序"
+        },
+        {
+        "field_id": "pmdt016",
+        "field_name": "庫位"
+        },
+        {
+        "field_id": "pmdt017",
+        "field_name": "儲位"
+        },
+        {
+        "field_id": "pmdt018",
+        "field_name": "批號"
+        },
+        {
+        "field_id": "pmdt019",
+        "field_name": "收貨/入庫單位"
+        },
+        {
+        "field_id": "pmdt020",
+        "field_name": "收貨/入庫數量"
+        },
+        {
+        "field_id": "pmdt021",
+        "field_name": "參考單位"
+        },
+        {
+        "field_id": "pmdt022",
+        "field_name": "參考數量"
+        },
+        {
+        "field_id": "pmdt023",
+        "field_name": "計價單位"
+        },
+        {
+        "field_id": "pmdt024",
+        "field_name": "計價數量"
+        },
+        {
+        "field_id": "pmdt025",
+        "field_name": "緊急度"
+        },
+        {
+        "field_id": "pmdt026",
+        "field_name": "檢驗否"
+        },
+        {
+        "field_id": "pmdt027",
+        "field_name": "收貨單號"
+        },
+        {
+        "field_id": "pmdt028",
+        "field_name": "收貨項次"
+        },
+        {
+        "field_id": "pmdt036",
+        "field_name": "單價"
+        },
+        {
+        "field_id": "pmdt037",
+        "field_name": "稅率"
+        },
+        {
+        "field_id": "pmdt038",
+        "field_name": "未稅金額"
+        },
+        {
+        "field_id": "pmdt039",
+        "field_name": "含稅金額"
+        },
+        {
+        "field_id": "pmdt040",
+        "field_name": "價格核決"
+        },
+        {
+        "field_id": "pmdt041",
+        "field_name": "保稅否"
+        },
+        {
+        "field_id": "pmdt042",
+        "field_name": "取價來源"
+        },
+        {
+        "field_id": "pmdt043",
+        "field_name": "價格參考單號"
+        },
+        {
+        "field_id": "pmdt044",
+        "field_name": "取出單價"
+        },
+        {
+        "field_id": "pmdt045",
+        "field_name": "價差比"
+        },
+        {
+        "field_id": "pmdt046",
+        "field_name": "稅別"
+        },
+        {
+        "field_id": "pmdt047",
+        "field_name": "稅額"
+        },
+        {
+        "field_id": "pmdt051",
+        "field_name": "理由碼"
+        },
+        {
+        "field_id": "pmdt052",
+        "field_name": "狀態碼"
+        },
+        {
+        "field_id": "pmdt053",
+        "field_name": "允收數量"
+        },
+        {
+        "field_id": "pmdt054",
+        "field_name": "已入庫量"
+        },
+        {
+        "field_id": "pmdt055",
+        "field_name": "驗退量"
+        },
+        {
+        "field_id": "pmdt056",
+        "field_name": "主帳套已請款數量"
+        },
+        {
+        "field_id": "pmdt057",
+        "field_name": "帳套二已請款數量"
+        },
+        {
+        "field_id": "pmdt058",
+        "field_name": "帳套三已請款數量"
+        },
+        {
+        "field_id": "pmdt059",
+        "field_name": "備註"
+        },
+        {
+        "field_id": "pmdt060",
+        "field_name": "供應商批號"
+        },
+        {
+        "field_id": "pmdt061",
+        "field_name": "供應商送貨數量"
+        },
+        {
+        "field_id": "pmdt062",
+        "field_name": "多庫儲批收貨入庫"
+        },
+        {
+        "field_id": "pmdt063",
+        "field_name": "庫存管理特徵"
+        },
+        {
+        "field_id": "pmdt064",
+        "field_name": "出貨單號"
+        },
+        {
+        "field_id": "pmdt065",
+        "field_name": "出貨單項次"
+        },
+        {
+        "field_id": "pmdt066",
+        "field_name": "主帳套暫估數量"
+        },
+        {
+        "field_id": "pmdt067",
+        "field_name": "帳套二暫估數量"
+        },
+        {
+        "field_id": "pmdt068",
+        "field_name": "帳套三暫估數量"
+        },
+        {
+        "field_id": "pmdt069",
+        "field_name": "已開發票數量"
+        },
+        {
+        "field_id": "pmdt081",
+        "field_name": "QC 單號"
+        },
+        {
+        "field_id": "pmdt082",
+        "field_name": "QC 判定項次"
+        },
+        {
+        "field_id": "pmdt083",
+        "field_name": "判定結果"
+        },
+        {
+        "field_id": "pmdt084",
+        "field_name": "須自立AP 否"
+        },
+        {
+        "field_id": "pmdt085",
+        "field_name": "多角流程代碼"
+        },
+        {
+        "field_id": "pmdt086",
+        "field_name": "採購多角性質"
+        },
+        {
+        "field_id": "pmdt087",
+        "field_name": "採購單開立據點"
+        },
+        {
+        "field_id": "pmdt088",
+        "field_name": "存貨備註"
+        },
+        {
+        "field_id": "pmdt089",
+        "field_name": "有效日期"
+        },
+        {
+        "field_id": "pmdt900",
+        "field_name": "保留欄位str"
+        },
+        {
+        "field_id": "pmdt999",
+        "field_name": "保留欄位end"
+        },
+        {
+        "field_id": "pmdt200",
+        "field_name": "商品條碼"
+        },
+        {
+        "field_id": "pmdt201",
+        "field_name": "收貨包裝單位"
+        },
+        {
+        "field_id": "pmdt202",
+        "field_name": "收貨包裝數量"
+        },
+        {
+        "field_id": "pmdt203",
+        "field_name": "採購組織"
+        },
+        {
+        "field_id": "pmdt204",
+        "field_name": "採購中心"
+        },
+        {
+        "field_id": "pmdt205",
+        "field_name": "要貨組織"
+        },
+        {
+        "field_id": "pmdt206",
+        "field_name": "預約收貨單號"
+        },
+        {
+        "field_id": "pmdt207",
+        "field_name": "預約收貨項次"
+        },
+        {
+        "field_id": "pmdt208",
+        "field_name": "採購渠道"
+        },
+        {
+        "field_id": "pmdt209",
+        "field_name": "渠道性質"
+        },
+        {
+        "field_id": "pmdt210",
+        "field_name": "經營方式"
+        },
+        {
+        "field_id": "pmdt211",
+        "field_name": "結算方式"
+        },
+        {
+        "field_id": "pmdt212",
+        "field_name": "合約編號"
+        },
+        {
+        "field_id": "pmdt213",
+        "field_name": "協議編號"
+        },
+        {
+        "field_id": "pmdtorga",
+        "field_name": "帳務組織"
+        },
+        {
+        "field_id": "pmdt070",
+        "field_name": "參考單號"
+        },
+        {
+        "field_id": "pmdt071",
+        "field_name": "參考項次"
+        },
+        {
+        "field_id": "pmdt214",
+        "field_name": "採購方式"
+        },
+        {
+        "field_id": "pmdt215",
+        "field_name": "最終收貨組織"
+        },
+        {
+        "field_id": "pmdt048",
+        "field_name": "價格參考項次"
+        },
+        {
+        "field_id": "pmdt216",
+        "field_name": "退貨申請單號"
+        },
+        {
+        "field_id": "pmdt217",
+        "field_name": "退貨申請項次"
+        },
+        {
+        "field_id": "pmdt090",
+        "field_name": "借貨還價數量"
+        },
+        {
+        "field_id": "pmdt091",
+        "field_name": "借貨還價參考數量"
+        },
+        {
+        "field_id": "pmdt092",
+        "field_name": "還價未稅金額"
+        },
+        {
+        "field_id": "pmdt093",
+        "field_name": "還價含稅金額"
+        }
+      ]
+    },
+    {
+      "table_id": "oofa_t",
+      "table_name": "聯絡對象檔",
+      "fields": [
+        {
+        "field_id": "oofastus",
+        "field_name": "狀態碼"
+        },
+        {
+        "field_id": "oofaent",
+        "field_name": "企業編號"
+        },
+        {
+        "field_id": "oofa001",
+        "field_name": "聯絡對象識別碼"
+        },
+        {
+        "field_id": "oofa002",
+        "field_name": "聯絡對象類型"
+        },
+        {
+        "field_id": "oofa003",
+        "field_name": "聯絡對象代碼一"
+        },
+        {
+        "field_id": "oofa004",
+        "field_name": "聯絡對象代碼二"
+        },
+        {
+        "field_id": "oofa005",
+        "field_name": "聯絡對象代碼三"
+        },
+        {
+        "field_id": "oofa006",
+        "field_name": "聯絡對象代碼四"
+        },
+        {
+        "field_id": "oofa007",
+        "field_name": "聯絡對象代碼五"
+        },
+        {
+        "field_id": "oofa008",
+        "field_name": "姓氏"
+        },
+        {
+        "field_id": "oofa009",
+        "field_name": "中間名"
+        },
+        {
+        "field_id": "oofa010",
+        "field_name": "名字"
+        },
+        {
+        "field_id": "oofa011",
+        "field_name": "全名"
+        },
+        {
+        "field_id": "oofa012",
+        "field_name": "參考名"
+        },
+        {
+        "field_id": "oofa013",
+        "field_name": "暱稱"
+        },
+        {
+        "field_id": "oofa014",
+        "field_name": "助記碼"
+        },
+        {
+        "field_id": "oofa015",
+        "field_name": "識別證號"
+        },
+        {
+        "field_id": "oofa016",
+        "field_name": "簡要說明"
+        },
+        {
+        "field_id": "oofa017",
+        "field_name": "失效日期"
+        },
+        {
+        "field_id": "oofaownid",
+        "field_name": "資料所有者"
+        },
+        {
+        "field_id": "oofaowndp",
+        "field_name": "資料所屬部門"
+        },
+        {
+        "field_id": "oofacrtid",
+        "field_name": "資料建立者"
+        },
+        {
+        "field_id": "oofacrtdp",
+        "field_name": "資料建立部門"
+        },
+        {
+        "field_id": "oofacrtdt",
+        "field_name": "資料創建日"
+        },
+        {
+        "field_id": "oofamodid",
+        "field_name": "資料修改者"
+        },
+        {
+        "field_id": "oofamoddt",
+        "field_name": "最近修改日"
+        }
+    ]
+    }
+  ]
+}

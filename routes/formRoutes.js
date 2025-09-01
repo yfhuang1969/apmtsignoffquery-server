@@ -4,5 +4,6 @@ const formController = require('../controllers/formController');
 
 router.post('/form-query', formController.queryForm);
 router.post('/form-query-by-applicant', formController.queryFormByApplicant);
+router.post('/form-query-by-openai', formController.queryFormByOpenAI);
 
 module.exports = router;
