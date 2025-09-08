@@ -1,6 +1,6 @@
 const formModel = require('../models/formModel');
 const formApplicantModel = require('../models/formApplicantModel');
-const formApplicantModel = require('../models/formOpenAIModel');
+const formOpenAIModel = require('../models/formOpenAIModel');
 const e = require('express');
 
 exports.queryForm = async (req, res, next) => {
@@ -48,8 +48,8 @@ exports.queryFormByOpenAI = async (req, res, next) => {
       return res.status(400).json({ success: false, message: '請提供查詢內容' });
     }
     // 使用OpenAI API進行查詢
-    const result = await formModel.queryFormByOpenAI(userQuery);
-    if (!result || result.length === 0) {
+    const result = await formOpenAIModel.queryFormByOpenAI(userQuery);
+    if (!result.success || result.length === 0) {
       return res.json({ success: false, message: '查無資料' });
     }
     res.json({ success: true, message: '查詢成功', data: result });

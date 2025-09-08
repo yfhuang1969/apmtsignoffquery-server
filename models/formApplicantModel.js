@@ -2,9 +2,14 @@ const dbService = require('../services/t100DBService');
 
 // 查詢 master + detail（避免 join 明細造成重複，商品條件用 EXISTS）
 exports.getFormMasterWithDetail = async (
-  formTypeId, formNumber, applicantName, supplyerName, goods, startDate, endDate) => {
+  formTypeId, formNumber, applicantName, supplyerName, goods, startDate, endDate
+) => {
   let masterSql = '';
   let params = {};
+
+  // formNumber 現在直接是陣列
+  const docnos = Array.isArray(formNumber) ? formNumber : [formNumber];
+
   if (formTypeId == 1) {
     masterSql = `
       SELECT pmdadocno AS "單號", to_char(pmdadocdt,'yyyy-mm-dd') AS "申請日期", pmda002 AS "工號", oofa011 AS "姓名", 
@@ -22,18 +27,18 @@ exports.getFormMasterWithDetail = async (
       FROM pmda_t
       JOIN oofa_t ON oofaent = 101 AND oofa003 = pmda002
       WHERE pmdaent = 101 AND pmdasite = 'JJR'
-        ${formNumber ? "AND pmdadocno LIKE :formNumber" : ""}
+        ${docnos.length && docnos[0]? "AND pmdadocno IN ({IN_CLAUSE})" : ""}
         ${applicantName ? "AND oofa011 LIKE :applicantName" : ""}
         ${startDate ? "AND trunc(pmdadocdt) >= TO_DATE(:startDate, 'YYYY-MM-DD')" : ""}
         ${endDate ? "AND trunc(pmdadocdt) <= TO_DATE(:endDate, 'YYYY-MM-DD') + INTERVAL '1' DAY" : ""}
         ${goods ? "AND EXISTS (SELECT 1 FROM pmdb_t WHERE pmdbent=101 AND pmdbsite='JJR' AND pmdbdocno=pmdadocno AND pmdb050 LIKE :goods)" : ""}
       ORDER BY pmdadocno
     `;
-    if (formNumber) params.formNumber = `%${formNumber}%`;
     if (applicantName) params.applicantName = `%${applicantName}%`;
     if (startDate) params.startDate = startDate;
     if (endDate) params.endDate = endDate;
     if (goods) params.goods = `%${goods}%`;
+    //return await dbService.queryWithDocnos(masterSql, docnos, params);
   } else if (formTypeId == 2) {
     masterSql = `
       SELECT pmdldocno AS "單號", to_char(pmdldocdt,'yyyy-mm-dd') AS "申請日期", pmdl002 AS "工號", oofa011 AS "姓名", 
@@ -52,7 +57,7 @@ exports.getFormMasterWithDetail = async (
       JOIN oofa_t ON oofaent = 101 AND oofa003 = pmdl002
       LEFT JOIN pmaal_t ON pmaalent = 101 AND pmaal002= 'zh_TW' AND pmaal001 = pmdl004 
       WHERE pmdlent = 101 AND pmdlsite = 'JJR'
-        ${formNumber ? "AND pmdldocno LIKE :formNumber" : ""}
+        ${docnos.length && docnos[0] ? "AND pmdldocno IN ({IN_CLAUSE})" : ""}
         ${applicantName ? "AND oofa011 LIKE :applicantName" : ""}
         ${startDate ? "AND trunc(pmdldocdt) >= TO_DATE(:startDate, 'YYYY-MM-DD')" : ""}
         ${endDate ? "AND trunc(pmdldocdt) <= TO_DATE(:endDate, 'YYYY-MM-DD') + INTERVAL '1' DAY" : ""}
@@ -60,12 +65,12 @@ exports.getFormMasterWithDetail = async (
         ${goods ? "AND EXISTS (SELECT 1 FROM pmdn_t WHERE pmdnent=101 AND pmdnsite='JJR' AND pmdndocno=pmdldocno AND pmdn050 LIKE :goods)" : ""}
       ORDER BY pmdldocno
     `;
-    if (formNumber) params.formNumber = `%${formNumber}%`;
     if (applicantName) params.applicantName = `%${applicantName}%`;
     if (startDate) params.startDate = startDate;
     if (endDate) params.endDate = endDate;
     if (supplyerName) params.supplyerName = `%${supplyerName}%`;
     if (goods) params.goods = `%${goods}%`;
+    //return await dbService.queryWithDocnos(masterSql, docnos, params);
   } else if (formTypeId == 3 || formTypeId == 4) {
     masterSql = `
       SELECT pmdsdocno AS "單號", to_char(pmdsdocdt,'yyyy-mm-dd') AS "申請日期", pmds002 AS "工號", oofa011 AS "姓名", 
@@ -84,7 +89,7 @@ exports.getFormMasterWithDetail = async (
       JOIN oofa_t ON oofaent = 101 AND oofa003 = pmds002
       LEFT JOIN pmaal_t ON pmaalent = 101 AND pmaal002= 'zh_TW' AND pmaal001 = pmds007 
       WHERE pmdsent = 101 AND pmdssite = 'JJR'
-        ${formNumber ? "AND pmdsdocno LIKE :formNumber" : ""}
+        ${docnos.length && docnos[0] ? "AND pmdsdocno IN ({IN_CLAUSE})" : ""}
         ${applicantName ? "AND oofa011 LIKE :applicantName" : ""}
         ${startDate ? "AND trunc(pmdsdocdt) >= TO_DATE(:startDate, 'YYYY-MM-DD')" : ""}
         ${endDate ? "AND trunc(pmdsdocdt) <= TO_DATE(:endDate, 'YYYY-MM-DD') + INTERVAL '1' DAY" : ""}
@@ -92,7 +97,6 @@ exports.getFormMasterWithDetail = async (
         ${goods ? "AND EXISTS (SELECT 1 FROM pmdt_t WHERE pmdtent=101 AND pmdtsite='JJR' AND pmdtdocno=pmdsdocno AND pmdt059 LIKE :goods)" : ""}
       ORDER BY pmdsdocno
     `;
-    if (formNumber) params.formNumber = `%${formNumber}%`;
     if (applicantName) params.applicantName = `%${applicantName}%`;
     if (startDate) params.startDate = startDate;
     if (endDate) params.endDate = endDate;
@@ -101,8 +105,8 @@ exports.getFormMasterWithDetail = async (
   } else {
     return [];
   }
-
-  const masterRows = await dbService.query(masterSql, params);
+  
+  const masterRows = await dbService.queryWithDocnos(masterSql, docnos, params);
 
   // 查詢明細
   for (const master of masterRows) {
