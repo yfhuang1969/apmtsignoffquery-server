@@ -32,15 +32,14 @@ ${JSON.stringify(schema, null, 2)}
 
 重要規則：
 1. 輸出Oracle SQL查詢語句,開頭不要'''sql, 結尾不要加';'號
-2. 有'狀態碼'的欄位要加上 狀態碼='Y'
 3. 有姓名的查詢要用工號join oofa_t on 條件加上 oofa_t.oofa011 like '%姓名%'
 4. 有部門的查詢要用部門代號join ooefl_t.ooefl001 on 條件加上 ooefl_t.ooefl002 = 'zh_TW'
 5. 有商品或料號或品名的查詢要用單頭頭檔的單號去join單頭明細檔的單號並比對商品
 6. 有供應商的查詢要用供應商編號join pmaal_t on 條件加上 pmaal_t.pmaal001 = '供應商編號' 
 7. 品名的查詢要用料號join料件基本檔的料號,並比對品名欄位, 商品不須join料件基本檔
-8. table有'企業編號'的要加上企業編號=101
-9. table有'營運據點'的要加上營運據點='JJR'
-10. table有'語言別'的要加上語言別='zh_TW'
+8. table有'企業編號'的要加上企業編號欄位=101,不能混用其他表的欄位名稱
+9. table有'營運據點'的要加上營運據點='JJR',不能混用其他表的欄位名稱
+10. table有'語言別'的要加上語言別='zh_TW',不能混用其他表的欄位名稱
 11. 時間日期相關查詢使用正確的Oracle SQL日期函數：
    - 年份查詢：使用 EXTRACT(YEAR FROM 欄位) = 年份
    - 月份查詢：使用 EXTRACT(MONTH FROM 欄位) = 月份 或 TO_CHAR(欄位, 'YYYY-MM') = '年份-月份'
@@ -49,9 +48,12 @@ ${JSON.stringify(schema, null, 2)}
    - 避免使用 LIKE 處理日期欄位
 12. 數值條件使用 =, >, <, BETWEEN 等正確運算符
 13. 其餘文字條件使用 LIKE
-14. 使用Oracle兼容的語法，不要使用MySQL特有的函數
-15. 只要得到單號就好
-16. 不要多餘的說明
+14. 僅能使用 JSON schema 中對應的欄位前綴，不能混用其他表的欄位名稱。
+15. 使用Oracle兼容的語法，不要使用MySQL特有的函數
+16. 查詢收貨單,多加個條件 pmds_t.pmdsdocno like '%JJRPM2%'
+16. 查詢入庫單,多加個條件 pmds_t.pmdsdocno like '%JJRPM3%'
+18. 只要得到單號就好
+19. 不要多餘的說明
 `
 
 exports.queryFormByOpenAI = async (userQuery) => {
@@ -85,9 +87,9 @@ exports.queryFormByOpenAI = async (userQuery) => {
     if (!result || result.length === 0) {
       return { success: false, error: '查無單號' };
     }
-    // 4. 處理單號（支援 PMDLDOCNO、PMDBDOCNO、PMDTDOCNO 欄位）
+    // 4. 處理單號（支援 PMDADOCNO、PMDBDOCNO、PMDCDOCNO、PMDDDOCNO、MDLDOCNO、PMDNDOCNO、PMDSDOCNO、PMDTDOCNO 欄位）
     const docnos = result
-      .map(r => r.PMDLDOCNO || r.PMDBDOCNO || r.PMDTDOCNO)
+      .map(r => r.PMDADOCNO || r.PMDBDOCNO || r.PMDCDOCNO || r.PMDDDOCNO || r.PMDLDOCNO || r.PMDNDOCNO || r.PMDSDOCNO || r.PMDTDOCNO)
       .filter(Boolean);
 
     // 取第一筆單號的第6碼作為 formTypeId

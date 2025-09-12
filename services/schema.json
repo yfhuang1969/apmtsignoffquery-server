@@ -2,11 +2,12 @@
   "tables": [
     {
       "table_name": "pmda_t",
-      "desc": "請購單單頭頭檔",
+      "prefix": "pmda",
+      "desc": "請購單頭檔",
       "columns": [
         { "name": "pmdaent", "desc": "企業編號" },
-        { "name": "pmdastus", "desc": "狀態碼" },
-        { "name": "pmdasite", "desc": "營運據點" },
+        { "name": "pmdastus", "desc": "請購單狀態碼" },
+        { "name": "pmdasite", "desc": "請購單營運據點" },
         { "name": "pmdadocno", "desc": "請購單號" },
         { "name": "pmdadocdt", "desc": "請購日期" },
         { "name": "pmda001", "desc": "版次" },
@@ -19,7 +20,7 @@
         { "name": "pmda010", "desc": "稅別" },
         { "name": "pmda011", "desc": "稅率" },
         { "name": "pmda021", "desc": "運送方式" },
-        { "name": "pmda022", "desc": "備註" },
+        { "name": "pmda022", "desc": "請購備註" },
         { "name": "pmda200", "desc": "來源類型" },
         { "name": "pmda201", "desc": "採購方式" },
         { "name": "pmda202", "desc": "所屬品類" },
@@ -31,11 +32,12 @@
     },
     {
       "table_name": "pmdb_t",
+      "prefix": "pmdb",
       "desc": "請購單明細檔",
       "columns": [
         { "name": "pmdbent", "desc": "企業編號" },
-        { "name": "pmdbsite", "desc": "營運據點" },
-        { "name": "pmdbdocno", "desc": "請購單號", "foreign_key": "pmda_t.pmdadocno" },
+        { "name": "pmdbsite", "desc": "請購單明細營運據點" },
+        { "name": "pmdbdocno", "desc": "請購單明細請購單號", "foreign_key": "pmda_t.pmdadocno" },
         { "name": "pmdbseq", "desc": "項次" },
         { "name": "pmdb001", "desc": "來源單號" },
         { "name": "pmdb002", "desc": "來源項次" },
@@ -73,11 +75,12 @@
     },
     {
       "table_name": "pmdc_t",
-      "desc": "請購變更單單頭檔",
+      "prefix": "pmdc",
+      "desc": "請購變更單頭檔",
       "columns": [
         { "name": "pmdcent", "desc": "企業編號" },
-        { "name": "pmdcsite", "desc": "營運據點" },
-        { "name": "pmdcdocno", "desc": "請購單號" },
+        { "name": "pmdcsite", "desc": "請購變更單營運據點" },
+        { "name": "pmdcdocno", "desc": "請購變更單請購單號" },
         { "name": "pmdcdocdt", "desc": "請購日期" },
         { "name": "pmdcacti", "desc": "請購單結案否" },
         { "name": "pmdc001", "desc": "版次" },
@@ -103,10 +106,11 @@
     },
     {
       "table_name": "pmdd_t",
+      "prefix": "pmdd",
       "desc": "請購變更單明細檔",
       "columns": [
         { "name": "pmddent", "desc": "企業編號" },
-        { "name": "pmddsite", "desc": "營運據點" },
+        { "name": "pmddsite", "desc": "請購變更單明細營運據點" },
         { "name": "pmdddocno", "desc": "請購單號", "foreign_key": "pmdc_t.pmdcdocno" },
         { "name": "pmdd001", "desc": "來源單號" },
         { "name": "pmdd004", "desc": "料件編號" },
@@ -140,10 +144,11 @@
     },
     {
     "table_name": "pmdl_t",
+    "prefix": "pmdl",
     "desc": "採購單頭檔",
     "columns": [
         { "name": "pmdlent", "desc": "企業編號" },
-        { "name": "pmdlsite", "desc": "營運據點" },
+        { "name": "pmdlsite", "desc": "採購單營運據點" },
         { "name": "pmdlunit", "desc": "應用組織" },
         { "name": "pmdldocno", "desc": "採購單號" },
         { "name": "pmdldocdt", "desc": "採購日期" },
@@ -183,10 +188,11 @@
     },
     {
     "table_name": "pmdn_t",
+    "prefix": "pmdn",
     "desc": "採購單身明細檔",
     "columns": [
         { "name": "pmdnent", "desc": "企業編號" },
-        { "name": "pmdnsite", "desc": "營運據點" },
+        { "name": "pmdnsite", "desc": "採購單身明細營運據點" },
         { "name": "pmdnunit", "desc": "應用組織" },
         { "name": "pmdndocno", "desc": "採購單號", "foreign_key": "pmdn_t.pmdndocno" },
         { "name": "pmdn001", "desc": "料件編號" },
@@ -218,10 +224,11 @@
     }, 
     {
     "table_name": "pmds_t",
-    "desc": "收貨/入庫單頭檔",
+    "prefix": "pmds",
+    "desc": "收貨入庫單頭檔",
     "columns": [
         { "name": "pmdsent", "desc": "企業編號" },
-        { "name": "pmdssite", "desc": "營運據點" },
+        { "name": "pmdssite", "desc": "收貨入庫營運據點" },
         { "name": "pmdsdocno", "desc": "單據單號" },
         { "name": "pmdsdocdt", "desc": "單據日期" },
         { "name": "pmds000", "desc": "單據性質" },
@@ -250,10 +257,11 @@
     },
     {
     "table_name": "pmdt_t",
-    "desc": "收貨/入庫單身明細檔",
+    "prefix": "pmdt",
+    "desc": "收貨入庫單明細檔",
     "columns": [
         { "name": "pmdtent", "desc": "企業編號" },
-        { "name": "pmdtsite", "desc": "營運據點" },
+        { "name": "pmdtsite", "desc": "收貨入庫單明細營運據點" },
         { "name": "pmdtdocno", "desc": "單據編號", "foreign_key": "pmds_t.pmdsdocno" },
         { "name": "pmdtseq", "desc": "項次" },
         { "name": "pmdt001", "desc": "採購單號", "foreign_key": "pmdn_t.pmdndocno" },
@@ -304,6 +312,7 @@
     },
     {
       "table_name": "oofa_t",
+      "prefix": "oofa",
       "desc": "聯絡對象檔",
       "columns": [
         { "name": "oofastus", "desc": "狀態碼"},
@@ -315,6 +324,7 @@
     },
     {
       "table_name": "ooefl_t",
+      "prefix": "ooefl",
       "desc": "組織基本檔",
       "columns": [
         { "name": "ooeflent", "desc": "企業編號"},
@@ -324,6 +334,7 @@
     },
     {
       "table_name": "imaal_t",
+      "prefix": "imaal",
       "desc": "料件基本檔",
       "columns": [
         { "name": "imaalent", "desc": "企業編號"},
@@ -335,6 +346,7 @@
     },
     {
       "table_name": "pmaal_t",
+      "prefix": "pmaal",
       "desc": "交易對象主檔",
       "columns": [
         { "name": "pmaalent", "desc": "企業編號"},
