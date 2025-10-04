@@ -15,7 +15,7 @@ if (AI_PROVIDER === 'deepseek') {
     apiKey: process.env.DEEPSEEK_API_KEY,
     baseURL: 'https://api.deepseek.com/v1'
   });
-   model = 'deepseek-chat';
+  model = 'deepseek-chat';
   //model = 'deepseek-reasoner';
 } else {
   openai = new OpenAI({
@@ -31,7 +31,12 @@ const SYSTEM_PROMPT = `
 ${JSON.stringify(schema, null, 2)}
 
 重要規則：
-1. 輸出Oracle SQL查詢語句,開頭不要'''sql, 結尾不要加';'號
+1. 輸出Oracle SQL查詢語句,不要使用MySQL特有的函數,開頭不要'''sql, 結尾不要加';'號
+2. 單號類型識別(使用SUBSTR或正則表達式):
+   - 當SUBSTR(單號, 1, 6) = 'JJRPM0' → 請購單 (pmda_t)
+   - 當SUBSTR(單號, 1, 6) = 'JJRPM1' → 採購單 (pmdl_t)
+   - 當SUBSTR(單號, 1, 6) = 'JJRPM2' → 收貨入庫單 (pmds_t) 
+   - 當SUBSTR(單號, 1, 6) = 'JJRPM3' → 收貨入庫單 (pmds_t)
 3. 有姓名的查詢要用工號join oofa_t on 條件加上 oofa_t.oofa011 like '%姓名%'
 4. 有部門的查詢要用部門代號join ooefl_t.ooefl001 on 條件加上 ooefl_t.ooefl002 = 'zh_TW'
 5. 有商品或料號或品名的查詢要用單頭頭檔的單號去join單頭明細檔的單號並比對商品
@@ -46,14 +51,17 @@ ${JSON.stringify(schema, null, 2)}
    - 特定日期：使用 TO_DATE('日期字串', 'YYYY-MM-DD')
    - 日期區間：使用 欄位 BETWEEN TO_DATE('開始日期', 'YYYY-MM-DD') AND TO_DATE('結束日期', 'YYYY-MM-DD')
    - 避免使用 LIKE 處理日期欄位
+   - 沒有指定年份的話,以sysdate的年份為主
 12. 數值條件使用 =, >, <, BETWEEN 等正確運算符
 13. 其餘文字條件使用 LIKE
 14. 僅能使用 JSON schema 中對應的欄位前綴，不能混用其他表的欄位名稱。
-15. 使用Oracle兼容的語法，不要使用MySQL特有的函數
-16. 查詢收貨單,多加個條件 pmds_t.pmdsdocno like '%JJRPM2%'
-16. 查詢入庫單,多加個條件 pmds_t.pmdsdocno like '%JJRPM3%'
-18. 只要得到單號就好
-19. 不要多餘的說明
+17. 如果沒有給任何條件,就用30天當查詢時間區間
+18. 只要得到單號就好, 不要多餘的說明
+19. 當使用者輸入完整單號時，優先根據單號中的類型標識符選擇正確的表，並使用完整單號進行精確匹配：
+   - 請購單：SELECT pmdadocno FROM pmda_t WHERE pmdaent = 101 AND pmdasite = 'JJR' AND pmdadocno = '完整單號'
+   - 採購單：SELECT pmdldocno FROM pmdl_t WHERE pmdlent = 101 AND pmdlsite = 'JJR' AND pmdldocno = '完整單號'
+   - 收貨入庫單：SELECT pmdsdocno FROM pmds_t WHERE pmdsent = 101 AND pmdssite = 'JJR' AND pmdsdocno = '完整單號'
+20. 單號查詢優先級：完整單號精確匹配 > 單號類型識別 > 其他條件
 `
 
 exports.queryFormByOpenAI = async (userQuery) => {
