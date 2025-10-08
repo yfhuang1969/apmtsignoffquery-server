@@ -1,6 +1,11 @@
 const dbService = require('../services/t100DBService');
+const aiParser = require('../services/aiParser'); // 假設你有AI解析服務
 
-exports.queryEmpInfo = async (conditions) => {
+exports.queryEmpInfo = async (userQuery) => {
+  // 1. 透過AI解析查詢條件
+  const conditions = await aiParser.parseEmpQuery(userQuery);
+  // 2. 查詢資料庫
+
   let sql = `
 SELECT 
     g.ooag001 AS 員工工號, 

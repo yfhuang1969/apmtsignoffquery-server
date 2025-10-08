@@ -2,7 +2,6 @@ const formModel = require('../models/formModel');
 const formApplicantModel = require('../models/formApplicantModel');
 const formOpenAIModel = require('../models/formOpenAIModel');
 const empModel = require('../models/empModel');
-const aiParser = require('../services/aiParser'); // 假設你有AI解析服務
 
 const e = require('express');
 
@@ -69,10 +68,7 @@ exports.queryEmp = async (req, res) => {
       return res.status(400).json({ success: false, message: '請提供查詢內容' });
     }
 
-    // 1. 透過AI解析查詢條件
-    const conditions = await aiParser.parseEmpQuery(userQuery);
-    // 2. 查詢資料庫
-    const result = await empModel.queryEmpInfo(conditions);
+    const result = await empModel.queryEmpInfo(userQuery);
     res.json({ success: true, data: result });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
