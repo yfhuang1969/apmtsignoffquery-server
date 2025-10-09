@@ -1,7 +1,7 @@
 // 這裡可串接 OpenAI/DeepSeek 或用簡單關鍵字解析
 exports.parseEmpQuery = async (userQuery) => {
   const result = {};
-  const empNoMatch = userQuery.match(/JJR\d{3}/);
+  const empNoMatch = userQuery.toUpperCase().match(/JJR\d{3}/);
   if (empNoMatch) result.empNo = empNoMatch[0];
 
   // 先判斷是否有部門
@@ -14,7 +14,11 @@ exports.parseEmpQuery = async (userQuery) => {
   } else if (classifyResult.type === "部門") {
     result.deptName = classifyResult.部門;
   }
-    return result;
+  // 新增英文姓名判斷
+  if (classifyResult.type === "英文姓名") {
+    result.engName = classifyResult.英文姓名;
+  }
+  return result;
 };
 
 
@@ -26,6 +30,13 @@ const deptKeywords = [
 function isChinese(text) {
   return /^[\u4e00-\u9fa5]+$/.test(text);
 }
+
+// 判斷是否英文姓名
+function isEnglishName(text) {
+  // 英文姓名通常只包含英文字母和空格，長度2~30
+  return /^[A-Za-z ]{2,30}$/.test(text.trim());
+}
+
 // 判斷是否像中文姓名
 function isChineseName(text) {
   if (!isChinese(text)) return false;
@@ -49,12 +60,16 @@ function classifyText(text) {
       if (isChineseName(possibleName)) {
         return { type: "混合", 部門: dept, 姓名: possibleName };
       }
+      if (isEnglishName(possibleName)) {
+        return { type: "混合", 部門: dept, 英文姓名: possibleName };
+      }
     }
   }
 
   // 單獨判斷
   if (isChineseName(text)) return { type: "姓名", 姓名: text };
   if (isDepartmentName(text)) return { type: "部門", 部門: text };
+  if (isEnglishName(text)) return { type: "英文姓名", 英文姓名: text };
   return { type: "未知", 內容: text };
 }
 

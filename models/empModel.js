@@ -27,20 +27,24 @@ LEFT JOIN ooefl_t me ON me.ooefl001 = m.ooag003 AND me.ooeflent = 101 AND me.ooe
 WHERE g.ooagent = 101 and g.ooagstus = 'Y'  `;
   const params = {};
   if (conditions.empNo) {
-    sql += ` AND g.ooag001 = :empNo`;
-    params.empNo = conditions.empNo;
+    sql += ` AND UPPER(g.ooag001) = :empNo`;
+    params.empNo = conditions.empNo.toUpperCase();
   }
   if (conditions.empName) {
     sql += ` AND g.ooag011 LIKE :empName`;
     params.empName = `%${conditions.empName}%`;
   }
   if (conditions.dept) {
-    sql += ` AND g.ooag003 = :dept`;
-    params.dept = conditions.dept;
+    sql += ` AND UPPER(g.ooag003) = :dept`;
+    params.dept = conditions.dept.toUpperCase();
   }
   if (conditions.deptName) {
     sql += ` AND e.ooefl003 LIKE :deptName`;
     params.deptName = `%${conditions.deptName}%`;
+  }
+  if (conditions.engName) {
+    sql += ` AND f.oofc008 = '4' AND UPPER(f.oofc012) LIKE :engName`;
+    params.engName = `%${conditions.engName.toUpperCase()}%`;
   }
   sql += `
     GROUP BY g.ooag001, g.ooag011, l.oocql004, e.ooefl003, g.ooag018, m.ooag011, me.ooefl003
