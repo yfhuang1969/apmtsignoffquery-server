@@ -6,6 +6,8 @@ const DOCUMENT_CONFIGS = [
   { no: 2, docName: "採購單", docType: "apmt500", selfDocFieldName: "pmdldocno", docDate: "pmdldocdt", docOwner: "pmdl002_desc", srcDocFieldName: "pmdl008" },
   { no: 3, docName: "收貨單", docType: "apmt520", selfDocFieldName: "pmdsdocno", docDate: "pmdsdocdt", docOwner: "pmds002_desc", srcDocFieldName: "pmds006" },
   { no: 4, docName: "入庫單", docType: "apmt570", selfDocFieldName: "pmdsdocno", docDate: "pmdsdocdt", docOwner: "pmds002_desc", srcDocFieldName: "pmds006" }
+//  { no: 5, docName: "供應商發票單", docType: "aapt110", selfDocFieldName: "apbbdocno", docDate: "apbbdocdt", docOwner: "apbb002_desc", srcDocFieldName: "apba005" },
+//  { no: 6, docName: "應付帳款單", docType: "aapt300", selfDocFieldName: "apcadocno", docDate: "apcadocdt", docOwner: "apca002_desc", srcDocFieldName: "apca018" },
 ];
 
 // 狀態映射
@@ -60,70 +62,66 @@ exports.getFormProcessStatus = async (formTypeId, formNumber) => {
  */
 async function getProcessStatusForDocument(docNumber) {
   try {
-    const sql = `
-      DECLARE @reqno NVARCHAR(100) = '${docNumber}';
-      DECLARE @cols NVARCHAR(MAX), @sql NVARCHAR(MAX);
+const sql = `
+  DECLARE @reqno NVARCHAR(100) = '${docNumber}';
+  DECLARE @cols NVARCHAR(MAX), @sql NVARCHAR(MAX);
 
-      SELECT @cols = STRING_AGG(QUOTENAME('處理者' + CAST(RN AS VARCHAR) + '/處理時間(小時)/狀態'), ',')
-      FROM (
-          SELECT DISTINCT 
-                  ROW_NUMBER() OVER (PARTITION BY P.serialNumber ORDER BY W.createdTime) AS RN
-          FROM ProcessInstance P 
-          INNER JOIN WorkItem W ON P.contextOID = W.contextOID
-          INNER JOIN WorkAssignment A ON W.OID = A.workItemOID AND A.isNotice <> 1 
-          INNER JOIN Users U2 ON A.assigneeOID = U2.OID
-          WHERE P.subject LIKE '%' + @reqno + '%'
-                AND P.abortedManType = 0
-      ) t;
+  SELECT @cols = STRING_AGG(QUOTENAME('處理者' + CAST(RN AS VARCHAR) + '/處理時間/狀態'), ',')
+  FROM (
+      SELECT DISTINCT 
+              ROW_NUMBER() OVER (PARTITION BY P.serialNumber ORDER BY W.createdTime) AS RN
+      FROM ProcessInstance P 
+      INNER JOIN WorkItem W ON P.contextOID = W.contextOID
+      INNER JOIN WorkAssignment A ON W.OID = A.workItemOID AND A.isNotice <> 1 
+      INNER JOIN Users U2 ON A.assigneeOID = U2.OID
+      WHERE P.subject LIKE '%' + @reqno + '%'
+            AND P.abortedManType = 0
+  ) t;
 
-      SET @sql = '
-      WITH RankedData AS (
-          SELECT 
-              SUBSTRING(subject, CHARINDEX(''【'', subject) + 1, CHARINDEX(''】'', subject) - CHARINDEX(''【'', subject) - 1) AS 表單類型,
-              SUBSTRING(subject, CHARINDEX(N''單號：'', subject) + 3, 100) AS 單號,
-              FORMAT(P.createdTime, ''yyyy/MM/dd HH:mm:ss'') AS 提交時間,
-              CASE 
-                  WHEN P.currentState = 0 THEN N''未處理''
-                  WHEN P.currentState = 1 THEN N''處理中''
-                  WHEN P.currentState = 3 THEN N''已處理''
-                  WHEN P.currentState = 4 THEN N''已結案''
-                  WHEN P.currentState = 5 THEN N''退回重辦''
-                  WHEN P.currentState = 6 THEN N''已取消''
-                  ELSE N''未知狀態('' + CAST(P.currentState AS NVARCHAR) + '')''
-              END AS 流程狀態,
-              ''處理者'' + CAST(ROW_NUMBER() OVER (PARTITION BY P.serialNumber ORDER BY W.createdTime) AS VARCHAR) + ''/處理時間(小時)/狀態'' AS pivot_column,
-              U2.userName + ''/'' + 
-              CAST(
-                  CAST(
-                      DATEDIFF(MINUTE, W.createdTime, ISNULL(W.completedTime, GETDATE())) / 60.0 
-                      AS DECIMAL(10,1)
-                  ) AS NVARCHAR
-              ) + ''小時'' + ''/'' +
-              CASE 
-                  WHEN W.currentState = 0 THEN N''未處理''
-                  WHEN W.currentState = 1 THEN N''處理中''
-                  WHEN W.currentState = 2 THEN N''已送簽''
-                  WHEN W.currentState = 3 THEN N''已處理''
-                  WHEN W.currentState = 4 THEN N''已結案''
-                  WHEN W.currentState = 5 THEN N''退回重辦''
-                  WHEN W.currentState = 6 THEN N''已取消''
-                  ELSE N''未知狀態('' + CAST(W.currentState AS NVARCHAR) + '')''
-              END AS pivot_value
-          FROM ProcessInstance P 
-          INNER JOIN WorkItem W ON P.contextOID = W.contextOID 
-          INNER JOIN WorkAssignment A ON W.OID = A.workItemOID AND A.isNotice <> 1 
-          INNER JOIN Users U2 ON A.assigneeOID = U2.OID
-          WHERE P.subject LIKE ''%' + @reqno + '%''
-                AND P.abortedManType = 0
-      )
-      SELECT 表單類型, 單號, 提交時間, 流程狀態, ' + @cols + '
-      FROM RankedData
-      PIVOT (
-          MAX(pivot_value) FOR pivot_column IN (' + @cols + ')
-      ) AS p';
+  SET @sql = '
+  WITH RankedData AS (
+      SELECT 
+          SUBSTRING(subject, CHARINDEX(''【'', subject) + 1, CHARINDEX(''】'', subject) - CHARINDEX(''【'', subject) - 1) AS 表單類型,
+          SUBSTRING(subject, CHARINDEX(N''單號：'', subject) + 3, 100) AS 單號,
+          FORMAT(P.createdTime, ''yyyy-MM-dd HH:mm:ss'') AS 提交時間,
+          CASE 
+              WHEN P.currentState = 0 THEN N''未處理''
+              WHEN P.currentState = 1 THEN N''處理中''
+              WHEN P.currentState = 3 THEN N''已處理''
+              WHEN P.currentState = 4 THEN N''已結案''
+              WHEN P.currentState = 5 THEN N''退回重辦''
+              WHEN P.currentState = 6 THEN N''已取消''
+              ELSE N''未知狀態('' + CAST(P.currentState AS NVARCHAR) + '')''
+          END AS 流程狀態,
+          ''處理者'' + CAST(ROW_NUMBER() OVER (PARTITION BY P.serialNumber ORDER BY W.createdTime) AS VARCHAR) + ''/處理時間/狀態'' AS pivot_column,
+          U2.userName + ''/'' +
+          ISNULL(FORMAT(W.completedTime, ''yyyy-MM-dd HH:mm:ss''), '''') + ''/'' +
+          CASE 
+              WHEN W.currentState = 0 THEN N''未處理''
+              WHEN W.currentState = 1 THEN N''處理中''
+              WHEN W.currentState = 2 THEN N''已送簽''
+              WHEN W.currentState = 3 THEN N''已處理''
+              WHEN W.currentState = 4 THEN N''已結案''
+              WHEN W.currentState = 5 THEN N''退回重辦''
+              WHEN W.currentState = 6 THEN N''已取消''
+              ELSE N''未知狀態('' + CAST(W.currentState AS NVARCHAR) + '')''
+          END AS pivot_value
+      FROM ProcessInstance P 
+      INNER JOIN WorkItem W ON P.contextOID = W.contextOID 
+      INNER JOIN WorkAssignment A ON W.OID = A.workItemOID AND A.isNotice <> 1 
+      INNER JOIN Users U2 ON A.assigneeOID = U2.OID
+      WHERE P.subject LIKE ''%' + @reqno + '%''
+            AND P.abortedManType = 0
+  )
+  SELECT TOP 1 表單類型, 單號, 提交時間, 流程狀態, ' + @cols + '
+  FROM RankedData
+  PIVOT (
+      MAX(pivot_value) FOR pivot_column IN (' + @cols + ')
+  ) AS p
+   ORDER BY 提交時間 DESC';
 
-      EXEC sp_executesql @sql;
-    `;
+  EXEC sp_executesql @sql;
+`;
 
     const queryResult = await dbService.query(sql);
     if (!queryResult || queryResult.length === 0) {

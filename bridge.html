@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>跳轉中...</title></head>
+<body>
+<script>
+  var userId   = sessionStorage.getItem('userId')   || '';
+  var userName = sessionStorage.getItem('userName') || '';
+  var appBase  = 'http://192.168.4.36';
+
+  fetch(appBase + '/api/create-token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userId: userId, userName: userName })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    if (data.success) {
+      window.location.replace(appBase + '?token=' + encodeURIComponent(data.token));
+    } else {
+      window.location.replace(appBase);
+    }
+  })
+  .catch(function() {
+    window.location.replace(appBase);
+  });
+</script>
+<p>跳轉中，請稍候...</p>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>跳轉中...</title></head>
+<body>
+<script>
+  // 從開啟此頁的 BPM 視窗讀取 sessionStorage
+  var userId = '', userName = '';
+  try {
+    if (window.opener && window.opener.sessionStorage) {
+      userId   = window.opener.sessionStorage.getItem('userId')   || '';
+      userName = window.opener.sessionStorage.getItem('userName') || '';
+    }
+  } catch(e) {}
+
+  // 也嘗試從自身 sessionStorage 讀（同源時）
+  if (!userId) {
+    userId   = sessionStorage.getItem('userId')   || '';
+    userName = sessionStorage.getItem('userName') || '';
+  }
+
+  var base = 'http://192.168.4.36:3000';
+  var qs   = '?userId=' + encodeURIComponent(userId)
+           + '&userName=' + encodeURIComponent(userName);
+  window.location.replace(base + qs);
+</script>
+<p>跳轉中，請稍候...</p>
+</body>
+</html>
