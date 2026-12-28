@@ -14,7 +14,7 @@ try {
 const fs = require('fs');
 
 // 浮水印樣式
-const WM_COLOR   = rgb(0.88, 0.40, 0.40); // 淡紅色
+const WM_COLOR   = rgb ? rgb(0.88, 0.40, 0.40) : null; // 淡紅色（pdf-lib 未安裝時為 null，浮水印停用）
 const WM_SIZE    = 30;
 const WM_OPACITY = 0.24;
 const WM_ANGLE   = 90; // 直印（90度，由下往上）
